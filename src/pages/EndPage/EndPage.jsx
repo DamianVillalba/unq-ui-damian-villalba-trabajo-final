@@ -1,8 +1,17 @@
 import Button from '../../components/Button/Button.jsx'
+import Leaderboard from '../../components/Leaderboard/Leaderboard.jsx'
 import WantedPoster from '../../components/WantedPoster/WantedPoster.jsx'
 import './EndPage.css'
 
-function EndPage({ playerName, words, score, onPlayAgain }) {
+function EndPage({
+  playerName,
+  words,
+  score,
+  date,
+  leaderboard,
+  isPersonalBest,
+  onPlayAgain,
+}) {
   const wordsLabel = words === 1 ? 'palabra encadenada' : 'palabras encadenadas'
 
   return (
@@ -16,10 +25,14 @@ function EndPage({ playerName, words, score, onPlayAgain }) {
           <p>
             {words} {wordsLabel}
           </p>
+          {isPersonalBest && <p className="end-page__best">Mejor marca personal</p>}
         </WantedPoster>
-        <Button className="end-page__button" onClick={onPlayAgain} autoFocus>
-          Jugar de nuevo
-        </Button>
+        <div className="end-page__side">
+          <Button onClick={onPlayAgain} autoFocus>
+            Jugar de nuevo
+          </Button>
+          <Leaderboard entries={leaderboard} currentDate={date} />
+        </div>
       </div>
     </section>
   )

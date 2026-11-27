@@ -27,6 +27,11 @@
   font-size: 2.25rem;
 }
 
+.end-page__best {
+  font-size: 0.9rem;
+  color: var(--color-stamp);
+}
+
 .end-page__body {
   width: 100%;
   max-width: 380px;
@@ -36,18 +41,17 @@
   gap: var(--space-lg);
 }
 
-.end-page__button {
+.end-page__side {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 @media (min-width: 900px) {
   .end-page__body {
-    max-width: 640px;
+    max-width: 800px;
     flex-direction: row;
-    justify-content: center;
-  }
-
-  .end-page__button {
-    width: auto;
+    align-items: flex-start;
   }
 }

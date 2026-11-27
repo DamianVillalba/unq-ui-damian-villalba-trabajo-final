@@ -12,6 +12,7 @@
   --color-placeholder: #a58b70;
   --color-focus: #ffd24a;
   --color-danger: #ff8a7a;
+  --color-stamp: #7a2a1a;
 
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
 
@@ -49,11 +50,13 @@ body {
 }
 
 h1,
+h2,
 p {
   margin: 0;
 }
 
-h1 {
+h1,
+h2 {
   font-weight: 400;
   line-height: 1.1;
 }

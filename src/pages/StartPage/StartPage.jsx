@@ -2,12 +2,13 @@ import { useState } from 'react'
 import Button from '../../components/Button/Button.jsx'
 import Input from '../../components/Input/Input.jsx'
 import WantedPoster from '../../components/WantedPoster/WantedPoster.jsx'
+import { getLastPlayerName } from '../../services/storageService.js'
 import './StartPage.css'
 
 const MAX_NAME_LENGTH = 20
 
 function StartPage({ onStart }) {
-  const [name, setName] = useState('')
+  const [name, setName] = useState(getLastPlayerName)
 
   const trimmedName = name.trim()
 
