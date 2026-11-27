@@ -2,27 +2,34 @@ export function normalizeWord(word) {
   return word.trim().toLowerCase().normalize('NFC')
 }
 
-export function toComparable(word) {
+function toComparable(word) {
   return normalizeWord(word)
     .normalize('NFD')
     .replace(/ñ/g, 'ñ')
     .replace(/[̀-ͯ]/g, '')
 }
 
-export function getLastLetter(word) {
+function getLastLetter(word) {
   return toComparable(word).slice(-1)
 }
 
-export function isChained(previousWord, word) {
+function isChained(previousWord, word) {
+  if (!previousWord) return true
   return toComparable(word).startsWith(getLastLetter(previousWord))
 }
 
-export function isRepeated(chain, word) {
+function isRepeated(chain, word) {
   const comparable = toComparable(word)
   return chain.some((usedWord) => toComparable(usedWord) === comparable)
 }
 
-export function getWordScore(word) {
+export function getRuleError(chain, word) {
+  if (isRepeated(chain, word)) return 'repeated'
+  if (!isChained(chain.at(-1), word)) return 'notChained'
+  return null
+}
+
+function getWordScore(word) {
   return [...normalizeWord(word)].length
 }
 

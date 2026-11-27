@@ -1,0 +1,21 @@
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.feedback__word {
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  color: var(--color-carved);
+  text-shadow: 0 2px 0 var(--color-carved-edge);
+  text-decoration-thickness: 3px;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.feedback__message {
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}

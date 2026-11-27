@@ -1,0 +1,25 @@
+.loader {
+  color: var(--color-cream);
+}
+
+.loader__dots::after {
+  content: '...';
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: loader-dots 1.2s steps(4) infinite;
+}
+
+@keyframes loader-dots {
+  to {
+    width: 1.25em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__dots::after {
+    width: auto;
+    animation: none;
+  }
+}

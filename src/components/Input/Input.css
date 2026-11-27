@@ -7,10 +7,6 @@
   color: var(--color-cream);
 }
 
-.input:disabled {
-  opacity: 0.5;
-}
-
 .input::placeholder {
   color: var(--color-placeholder);
 }
