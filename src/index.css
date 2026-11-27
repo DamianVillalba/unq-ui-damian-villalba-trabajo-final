@@ -15,6 +15,7 @@
   --color-stamp: #7a2a1a;
 
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-numbers: 'Tiny5', var(--font-pixel);
 
   --space-xs: 4px;
   --space-sm: 8px;

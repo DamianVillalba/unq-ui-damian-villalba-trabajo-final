@@ -27,6 +27,7 @@
 }
 
 .start-page__bounty {
+  font-family: var(--font-numbers);
   font-size: 1.75rem;
 }
 

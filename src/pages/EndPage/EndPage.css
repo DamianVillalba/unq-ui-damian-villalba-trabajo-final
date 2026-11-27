@@ -24,6 +24,7 @@
 }
 
 .end-page__bounty {
+  font-family: var(--font-numbers);
   font-size: 2.25rem;
 }
 

@@ -41,3 +41,7 @@
 .leaderboard__name {
   overflow-wrap: anywhere;
 }
+
+.leaderboard__number {
+  font-family: var(--font-numbers);
+}

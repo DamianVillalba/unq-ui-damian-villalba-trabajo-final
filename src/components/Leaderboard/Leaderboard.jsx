@@ -13,9 +13,9 @@ function Leaderboard({ entries, currentDate }) {
             className={`leaderboard__row ${entry.date === currentDate ? 'leaderboard__row--current' : ''}`}
           >
             <span className="leaderboard__name">
-              {index + 1}. {entry.name}
+              <span className="leaderboard__number">{index + 1}.</span> {entry.name}
             </span>
-            <span>฿ {entry.score}</span>
+            <span className="leaderboard__number">฿ {entry.score}</span>
           </li>
         ))}
       </ol>
