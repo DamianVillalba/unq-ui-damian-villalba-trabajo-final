@@ -8,6 +8,13 @@
   gap: var(--space-md);
 }
 
+.game-page__hud {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: var(--space-sm);
+}
+
 .game-page__bounty {
   font-size: 1.5rem;
   color: var(--color-cream);

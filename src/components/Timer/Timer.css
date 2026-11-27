@@ -1,0 +1,31 @@
+.timer {
+  display: contents;
+}
+
+.timer__time {
+  font-size: 1.5rem;
+  color: var(--color-cream);
+}
+
+.timer__bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 12px;
+  border: 2px solid var(--color-ink-deep);
+  background-color: var(--color-ink);
+}
+
+.timer__fill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-cream);
+  transition: width 100ms linear;
+}
+
+.timer--running-out .timer__time {
+  color: var(--color-danger);
+}
+
+.timer--running-out .timer__fill {
+  background-color: var(--color-danger);
+}

@@ -6,7 +6,12 @@
   box-shadow: var(--shadow-pixel);
 }
 
-.button:active {
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:active:not(:disabled) {
   box-shadow: none;
   transform: translate(4px, 4px);
 }
