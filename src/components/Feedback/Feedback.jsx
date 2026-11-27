@@ -6,7 +6,11 @@ function Feedback({ struckWord, message, onRetry }) {
     <div className="feedback">
       {struckWord && <s className="feedback__word">{struckWord}</s>}
       <p className="feedback__message">{message}</p>
-      {onRetry && <Button onClick={onRetry}>Reintentar</Button>}
+      {onRetry && (
+        <Button onMouseDown={(event) => event.preventDefault()} onClick={onRetry}>
+          Reintentar
+        </Button>
+      )}
     </div>
   )
 }

@@ -5,6 +5,7 @@ import Input from '../../components/Input/Input.jsx'
 import Loader from '../../components/Loader/Loader.jsx'
 import Timer from '../../components/Timer/Timer.jsx'
 import WordChain from '../../components/WordChain/WordChain.jsx'
+import { isApiConfigured } from '../../services/api.js'
 import { validateWord } from '../../services/wordService.js'
 import { ERROR_MESSAGES, getErrorMessage } from '../../utils/errors.js'
 import { getChainScore, getRuleError, normalizeWord } from '../../utils/words.js'
@@ -52,6 +53,10 @@ function GamePage({ onFinish }) {
     const ruleError = getRuleError(chain, word)
     if (ruleError) {
       rejectWord(word, ruleError)
+      return
+    }
+    if (!isApiConfigured) {
+      setFeedback({ message: ERROR_MESSAGES.notConfigured })
       return
     }
 
@@ -113,7 +118,11 @@ function GamePage({ onFinish }) {
           readOnly={isValidating}
           autoFocus
         />
-        <Button type="submit" disabled={isTimeUp || isValidating}>
+        <Button
+          type="submit"
+          disabled={isTimeUp || isValidating}
+          onMouseDown={(event) => event.preventDefault()}
+        >
           Tallar
         </Button>
       </form>
