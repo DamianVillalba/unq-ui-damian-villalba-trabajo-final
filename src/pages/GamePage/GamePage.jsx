@@ -13,7 +13,7 @@ import './GamePage.css'
 const TURN_MS = 15000
 const TICK_MS = 100
 
-function GamePage() {
+function GamePage({ onFinish }) {
   const [chain, setChain] = useState([])
   const [input, setInput] = useState('')
   const [deadline, setDeadline] = useState(null)
@@ -24,12 +24,17 @@ function GamePage() {
   const score = getChainScore(chain)
   const remainingMs = deadline === null ? TURN_MS : Math.max(0, deadline - now)
   const isTimeUp = deadline !== null && remainingMs === 0
+  const isOver = isTimeUp && !isValidating
 
   useEffect(() => {
     if (deadline === null || isTimeUp) return
     const intervalId = setInterval(() => setNow(Date.now()), TICK_MS)
     return () => clearInterval(intervalId)
   }, [deadline, isTimeUp])
+
+  useEffect(() => {
+    if (isOver) onFinish({ words: chain.length, score })
+  }, [isOver, chain, score, onFinish])
 
   const restartTurn = () => {
     const start = Date.now()
@@ -106,6 +111,7 @@ function GamePage() {
           spellCheck="false"
           enterKeyHint="send"
           readOnly={isValidating}
+          autoFocus
         />
         <Button type="submit" disabled={isTimeUp || isValidating}>
           Tallar
