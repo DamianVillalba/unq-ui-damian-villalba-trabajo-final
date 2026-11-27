@@ -1,6 +1,6 @@
 import './Leaderboard.css'
 
-function Leaderboard({ entries, currentDate }) {
+function Leaderboard({ entries, currentPosition }) {
   return (
     <section className="leaderboard" aria-labelledby="leaderboard-title">
       <h2 id="leaderboard-title" className="leaderboard__title">
@@ -9,8 +9,8 @@ function Leaderboard({ entries, currentDate }) {
       <ol className="leaderboard__list">
         {entries.map((entry, index) => (
           <li
-            key={entry.date}
-            className={`leaderboard__row ${entry.date === currentDate ? 'leaderboard__row--current' : ''}`}
+            key={index}
+            className={`leaderboard__row ${index === currentPosition ? 'leaderboard__row--current' : ''}`}
           >
             <span className="leaderboard__name">
               <span className="leaderboard__number">{index + 1}.</span> {entry.name}

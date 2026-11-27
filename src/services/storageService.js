@@ -25,7 +25,7 @@ export function saveLastPlayerName(name) {
 
 export function saveToLeaderboard(entry) {
   const leaderboard = [...readJson(LEADERBOARD_KEY, []), entry]
-    .sort((a, b) => b.score - a.score || a.date - b.date)
+    .sort((a, b) => b.score - a.score)
     .slice(0, LEADERBOARD_SIZE)
   writeJson(LEADERBOARD_KEY, leaderboard)
   return leaderboard

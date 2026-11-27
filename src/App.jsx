@@ -13,7 +13,6 @@ import './App.css'
 function App() {
   const [playerName, setPlayerName] = useState('')
   const [result, setResult] = useState(null)
-  const [gameId, setGameId] = useState(0)
 
   const startGame = (name) => {
     saveLastPlayerName(name)
@@ -21,20 +20,18 @@ function App() {
   }
 
   const finishGame = ({ words, score }) => {
-    const date = Date.now()
+    const entry = { name: playerName, score }
+    const leaderboard = saveToLeaderboard(entry)
     setResult({
       words,
       score,
-      date,
-      leaderboard: saveToLeaderboard({ name: playerName, score, date }),
+      leaderboard,
+      leaderboardPosition: leaderboard.indexOf(entry),
       isPersonalBest: savePersonalBest(playerName, score),
     })
   }
 
-  const playAgain = () => {
-    setResult(null)
-    setGameId((id) => id + 1)
-  }
+  const playAgain = () => setResult(null)
 
   const renderPage = () => {
     if (!playerName) return <StartPage onStart={startGame} />
@@ -44,14 +41,14 @@ function App() {
           playerName={playerName}
           words={result.words}
           score={result.score}
-          date={result.date}
           leaderboard={result.leaderboard}
+          leaderboardPosition={result.leaderboardPosition}
           isPersonalBest={result.isPersonalBest}
           onPlayAgain={playAgain}
         />
       )
     }
-    return <GamePage key={gameId} onFinish={finishGame} />
+    return <GamePage onFinish={finishGame} />
   }
 
   return (

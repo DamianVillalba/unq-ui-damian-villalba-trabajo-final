@@ -7,8 +7,8 @@ function EndPage({
   playerName,
   words,
   score,
-  date,
   leaderboard,
+  leaderboardPosition,
   isPersonalBest,
   onPlayAgain,
 }) {
@@ -31,7 +31,7 @@ function EndPage({
           <Button onClick={onPlayAgain} autoFocus>
             Jugar de nuevo
           </Button>
-          <Leaderboard entries={leaderboard} currentDate={date} />
+          <Leaderboard entries={leaderboard} currentPosition={leaderboardPosition} />
         </div>
       </div>
     </section>
