@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Button from '../../components/Button/Button.jsx'
+import HowToPlay from '../../components/HowToPlay/HowToPlay.jsx'
 import Input from '../../components/Input/Input.jsx'
 import WantedPoster from '../../components/WantedPoster/WantedPoster.jsx'
 import { getLastPlayerName } from '../../services/storageService.js'
@@ -37,6 +38,7 @@ function StartPage({ onStart }) {
             autoFocus
           />
           <p className="start-page__bounty">฿ —</p>
+          <HowToPlay />
         </WantedPoster>
         <Button type="submit" className="start-page__button" disabled={!trimmedName}>
           Zarpar
