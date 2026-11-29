@@ -1,3 +1,5 @@
+const LETTERS_ONLY = /^\p{L}+$/u
+
 export function normalizeWord(word) {
   return word.trim().toLowerCase().normalize('NFC')
 }
@@ -24,6 +26,7 @@ function isRepeated(chain, word) {
 }
 
 export function getRuleError(chain, word) {
+  if (!LETTERS_ONLY.test(word)) return 'notFound'
   if (isRepeated(chain, word)) return 'repeated'
   if (!isChained(chain.at(-1), word)) return 'notChained'
   return null
