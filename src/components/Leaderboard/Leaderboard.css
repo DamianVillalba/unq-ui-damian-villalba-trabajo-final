@@ -45,3 +45,7 @@
 .leaderboard__number {
   font-family: var(--font-numbers);
 }
+
+.leaderboard__score {
+  white-space: nowrap;
+}

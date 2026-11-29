@@ -8,8 +8,8 @@
   column-gap: var(--space-sm);
   font-size: clamp(2rem, 6vw, 2.75rem);
   line-height: 1.2;
-  color: var(--color-carved);
-  text-shadow: 0 2px 0 var(--color-carved-edge);
+  color: var(--color-cream);
+  text-shadow: 0 2px 0 var(--color-ink);
 }
 
 .word-chain__word {

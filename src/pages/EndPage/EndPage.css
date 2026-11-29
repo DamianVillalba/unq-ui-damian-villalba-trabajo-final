@@ -28,6 +28,10 @@
   font-size: 2.25rem;
 }
 
+.end-page__number {
+  font-family: var(--font-numbers);
+}
+
 .end-page__best {
   font-size: 0.9rem;
   color: var(--color-stamp);
@@ -47,6 +51,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+}
+
+@media (max-height: 700px) {
+  .end-page {
+    gap: var(--space-xs);
+  }
+
+  .end-page__title {
+    font-size: 1.75rem;
+  }
+
+  .end-page__subtitle {
+    margin-bottom: 0;
+  }
+
+  .end-page__body {
+    gap: var(--space-md);
+  }
 }
 
 @media (min-width: 900px) {

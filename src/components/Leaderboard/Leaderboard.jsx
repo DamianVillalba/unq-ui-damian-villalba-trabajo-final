@@ -15,7 +15,7 @@ function Leaderboard({ entries, currentPosition }) {
             <span className="leaderboard__name">
               <span className="leaderboard__number">{index + 1}.</span> {entry.name}
             </span>
-            <span className="leaderboard__number">฿ {entry.score}</span>
+            <span className="leaderboard__number leaderboard__score">฿ {entry.score}</span>
           </li>
         ))}
       </ol>

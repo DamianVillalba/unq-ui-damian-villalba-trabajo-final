@@ -23,14 +23,12 @@ function EndPage({
           <p className="end-page__name">{playerName}</p>
           <p className="end-page__bounty">฿ {score}</p>
           <p>
-            {words} {wordsLabel}
+            <span className="end-page__number">{words}</span> {wordsLabel}
           </p>
           {isPersonalBest && <p className="end-page__best">Mejor marca personal</p>}
         </WantedPoster>
         <div className="end-page__side">
-          <Button onClick={onPlayAgain} autoFocus>
-            Jugar de nuevo
-          </Button>
+          <Button onClick={onPlayAgain}>Jugar de nuevo</Button>
           <Leaderboard entries={leaderboard} currentPosition={leaderboardPosition} />
         </div>
       </div>

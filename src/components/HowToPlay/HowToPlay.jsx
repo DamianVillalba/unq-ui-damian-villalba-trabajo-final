@@ -9,6 +9,7 @@ function HowToPlay() {
 
   const handleKeyDown = (event) => {
     if (event.key === 'Escape') close()
+    if (event.key === 'Tab') event.preventDefault()
   }
 
   return (
@@ -22,7 +23,7 @@ function HowToPlay() {
         ?
       </Button>
       {isOpen && (
-        <div className="how-to-play__overlay" onKeyDown={handleKeyDown}>
+        <div className="how-to-play__overlay" onKeyDown={handleKeyDown} tabIndex={-1}>
           <div
             className="how-to-play__card"
             role="dialog"
@@ -39,8 +40,13 @@ function HowToPlay() {
               </li>
               <li>Las palabras tienen que existir y no se pueden repetir.</li>
               <li>El reloj arranca con tu primera palabra válida.</li>
-              <li>Tenés 15 segundos. Cada palabra válida los reinicia.</li>
-              <li>Cada letra suma ฿ 1 a tu recompensa.</li>
+              <li>
+                Tenés <span className="how-to-play__number">15</span> segundos. Cada palabra
+                válida los reinicia.
+              </li>
+              <li>
+                Cada letra suma <span className="how-to-play__number">฿ 1</span> a tu recompensa.
+              </li>
             </ul>
             <Button className="how-to-play__close" onClick={close} autoFocus>
               Entendido
