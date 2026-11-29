@@ -21,14 +21,54 @@
   color: var(--color-cream);
 }
 
+.game-page__board {
+  flex: 1;
+  min-height: 6rem;
+  margin-left: calc(-1 * var(--space-sm));
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+  contain: size;
+}
+
+.game-page__board::-webkit-scrollbar {
+  width: 12px;
+}
+
+.game-page__board::-webkit-scrollbar-track {
+  border: 2px solid var(--color-ink-deep);
+  background-color: var(--color-ink);
+}
+
+.game-page__board::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-parchment-ink);
+  background-color: var(--color-parchment);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .game-page__board {
+    scrollbar-color: var(--color-parchment) var(--color-ink);
+  }
+}
+
+.game-page__log {
+  margin-bottom: auto;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
 .game-page__status {
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  background-color: var(--color-counter);
 }
 
 .game-page__form {
-  margin-top: auto;
   display: flex;
   gap: var(--space-sm);
   max-width: 620px;

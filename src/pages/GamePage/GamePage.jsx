@@ -94,16 +94,20 @@ function GamePage({ onFinish }) {
         </p>
         <Timer remainingMs={remainingMs} totalMs={TURN_MS} />
       </div>
-      <WordChain words={chain} />
-      <div className="game-page__status" aria-live="polite">
-        {isValidating && <Loader label="Validando" />}
-        {feedback && (
-          <Feedback
-            struckWord={feedback.struckWord}
-            message={feedback.message}
-            onRetry={canRetry ? () => submitWord(feedback.retryWord) : undefined}
-          />
-        )}
+      <div className="game-page__board">
+        <div className="game-page__log">
+          <WordChain words={chain} />
+          <div className="game-page__status" aria-live="polite">
+            {isValidating && <Loader label="Validando" />}
+            {feedback && (
+              <Feedback
+                struckWord={feedback.struckWord}
+                message={feedback.message}
+                onRetry={canRetry ? () => submitWord(feedback.retryWord) : undefined}
+              />
+            )}
+          </div>
+        </div>
       </div>
       <form className="game-page__form" onSubmit={handleSubmit}>
         <Input
