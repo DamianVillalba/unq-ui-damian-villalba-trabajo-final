@@ -7,8 +7,8 @@ export function normalizeWord(word) {
 function toComparable(word) {
   return normalizeWord(word)
     .normalize('NFD')
-    .replace(/ñ/g, 'ñ')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/n\u0303/g, 'ñ')
+    .replace(/[\u0300-\u036f]/g, '')
 }
 
 function getLastLetter(word) {

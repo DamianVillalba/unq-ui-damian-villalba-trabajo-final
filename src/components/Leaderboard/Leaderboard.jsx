@@ -9,7 +9,8 @@ function Leaderboard({ entries, currentPosition }) {
         </h2>
         {currentPosition >= 0 && (
           <p className="leaderboard__result">
-            ¡Quedaste top <span className="leaderboard__rank number-font">{currentPosition + 1}</span>!
+            ¡Quedaste top{' '}
+            <span className="leaderboard__rank number-font">{currentPosition + 1}</span>!
           </p>
         )}
       </div>
@@ -17,7 +18,9 @@ function Leaderboard({ entries, currentPosition }) {
         {entries.map((entry, index) => (
           <li
             key={index}
-            className={`leaderboard__row ${index === currentPosition ? 'leaderboard__row--current' : ''}`}
+            className={`leaderboard__row ${
+              index === currentPosition ? 'leaderboard__row--current' : ''
+            }`}
           >
             <span className="leaderboard__name">
               <span className="number-font">{index + 1}.</span> {entry.name}

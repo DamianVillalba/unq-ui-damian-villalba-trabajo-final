@@ -41,11 +41,12 @@ function HowToPlay() {
               <li>Las palabras tienen que existir y no se pueden repetir.</li>
               <li>El reloj arranca con tu primera palabra válida.</li>
               <li>
-                Tenés <span className="how-to-play__number number-font">15</span> segundos. Cada palabra
-                válida los reinicia.
+                Tenés <span className="how-to-play__number number-font">15</span>{' '}
+                segundos. Cada palabra válida los reinicia.
               </li>
               <li>
-                Cada letra suma <span className="how-to-play__number number-font">฿ 1</span> a tu recompensa.
+                Cada letra suma{' '}
+                <span className="how-to-play__number number-font">฿ 1</span> a tu recompensa.
               </li>
             </ul>
             <Button className="how-to-play__close" onClick={close} autoFocus>
