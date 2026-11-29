@@ -75,6 +75,10 @@
   .end-page__body {
     max-width: 800px;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .end-page__poster {
+    justify-content: center;
   }
 }

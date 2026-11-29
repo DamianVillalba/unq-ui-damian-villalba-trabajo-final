@@ -19,7 +19,7 @@ function EndPage({
       <h1 className="end-page__title">Ronda terminada</h1>
       <p className="end-page__subtitle">El Gobierno Mundial actualizó tu recompensa.</p>
       <div className="end-page__body">
-        <WantedPoster>
+        <WantedPoster className="end-page__poster">
           <p className="end-page__name">{playerName}</p>
           <p className="end-page__bounty">฿ {score}</p>
           <p>

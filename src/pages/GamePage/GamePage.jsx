@@ -94,7 +94,7 @@ function GamePage({ onFinish }) {
         </p>
         <Timer remainingMs={remainingMs} totalMs={TURN_MS} />
       </div>
-      <div className="game-page__board">
+      <div className="game-page__board pixel-scrollbar">
         <div className="game-page__log">
           <WordChain words={chain} />
           <div className="game-page__status" aria-live="polite">

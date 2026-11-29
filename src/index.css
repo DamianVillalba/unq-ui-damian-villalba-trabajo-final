@@ -75,3 +75,23 @@ button {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+.pixel-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.pixel-scrollbar::-webkit-scrollbar-track {
+  border: 2px solid var(--color-ink-deep);
+  background-color: var(--color-ink);
+}
+
+.pixel-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-parchment-ink);
+  background-color: var(--color-parchment);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .pixel-scrollbar {
+    scrollbar-color: var(--color-parchment) var(--color-ink);
+  }
+}

@@ -3,10 +3,17 @@ import './Leaderboard.css'
 function Leaderboard({ entries, currentPosition }) {
   return (
     <section className="leaderboard" aria-labelledby="leaderboard-title">
-      <h2 id="leaderboard-title" className="leaderboard__title">
-        Top 10
-      </h2>
-      <ol className="leaderboard__list">
+      <div className="leaderboard__header">
+        <h2 id="leaderboard-title" className="leaderboard__title">
+          Top 10
+        </h2>
+        {currentPosition >= 0 && (
+          <p className="leaderboard__result">
+            ¡Quedaste top <span className="leaderboard__number">{currentPosition + 1}</span>!
+          </p>
+        )}
+      </div>
+      <ol className="leaderboard__list pixel-scrollbar">
         {entries.map((entry, index) => (
           <li
             key={index}
