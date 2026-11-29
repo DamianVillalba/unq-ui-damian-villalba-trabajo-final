@@ -29,6 +29,7 @@ function StartPage({ onStart }) {
             ¿Con qué nombre te va a conocer el mundo?
           </label>
           <Input
+            className="start-page__input"
             id="player-name"
             value={name}
             onChange={(event) => setName(event.target.value)}

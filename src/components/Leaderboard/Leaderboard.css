@@ -67,25 +67,14 @@
   }
 
   .leaderboard__list {
-    --visible-rows: 5;
     --row-height: calc(1.4em + var(--space-xs) * 2 + 2px);
 
     flex-grow: 1;
-    height: calc(var(--row-height) * var(--visible-rows) + var(--border-pixel) * 2 - 2px);
+    height: calc(var(--row-height) * 5 + var(--border-pixel) * 2 - 2px);
     overflow-y: auto;
   }
 
   .leaderboard__row--current:nth-child(n + 6) {
     scroll-initial-target: nearest;
-  }
-}
-
-@media (min-width: 900px) and (min-height: 951px) {
-  .leaderboard__list {
-    --visible-rows: 6;
-  }
-
-  .leaderboard__row--current:nth-child(6) {
-    scroll-initial-target: none;
   }
 }

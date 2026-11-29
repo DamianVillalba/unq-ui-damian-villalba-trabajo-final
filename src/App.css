@@ -18,3 +18,9 @@
     var(--color-counter);
   padding: var(--space-lg) var(--space-md);
 }
+
+@media (max-height: 700px) {
+  .app__counter {
+    padding-top: var(--space-sm);
+  }
+}
