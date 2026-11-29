@@ -9,7 +9,7 @@ function Timer({ remainingMs, totalMs }) {
 
   return (
     <div className={`timer ${isRunningOut ? 'timer--running-out' : ''}`}>
-      <span className="timer__time" role="timer" aria-label={`Tiempo restante: ${seconds} segundos`}>
+      <span className="timer__time number-font" role="timer" aria-label={`Tiempo restante: ${seconds} segundos`}>
         0:{String(seconds).padStart(2, '0')}
       </span>
       <span className="timer__bar" aria-hidden="true">

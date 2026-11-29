@@ -76,6 +76,10 @@ button {
   outline-offset: 2px;
 }
 
+.number-font {
+  font-family: var(--font-numbers);
+}
+
 .pixel-scrollbar::-webkit-scrollbar {
   width: 12px;
 }

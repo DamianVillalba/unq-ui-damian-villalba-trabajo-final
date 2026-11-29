@@ -24,12 +24,7 @@
 }
 
 .end-page__bounty {
-  font-family: var(--font-numbers);
   font-size: 2.25rem;
-}
-
-.end-page__number {
-  font-family: var(--font-numbers);
 }
 
 .end-page__best {

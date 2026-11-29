@@ -21,9 +21,9 @@ function EndPage({
       <div className="end-page__body">
         <WantedPoster className="end-page__poster">
           <p className="end-page__name">{playerName}</p>
-          <p className="end-page__bounty">฿ {score}</p>
+          <p className="end-page__bounty number-font">฿ {score}</p>
           <p>
-            <span className="end-page__number">{words}</span> {wordsLabel}
+            <span className="number-font">{words}</span> {wordsLabel}
           </p>
           {isPersonalBest && <p className="end-page__best">Mejor marca personal</p>}
         </WantedPoster>

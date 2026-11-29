@@ -89,7 +89,7 @@ function GamePage({ onFinish }) {
   return (
     <section className="game-page">
       <div className="game-page__hud">
-        <p className="game-page__bounty" aria-label={`Recompensa: ${score} berries`}>
+        <p className="game-page__bounty number-font" aria-label={`Recompensa: ${score} berries`}>
           ฿ {score}
         </p>
         <Timer remainingMs={remainingMs} totalMs={TURN_MS} />

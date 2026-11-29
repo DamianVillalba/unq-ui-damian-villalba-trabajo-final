@@ -53,7 +53,6 @@
 
 .how-to-play__number {
   margin-left: var(--space-xs);
-  font-family: var(--font-numbers);
 }
 
 .how-to-play__close {

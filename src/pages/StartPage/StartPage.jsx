@@ -37,7 +37,7 @@ function StartPage({ onStart }) {
             autoComplete="off"
             autoFocus
           />
-          <p className="start-page__bounty">฿ —</p>
+          <p className="start-page__bounty number-font">฿ —</p>
           <HowToPlay />
         </WantedPoster>
         <Button type="submit" className="start-page__button" disabled={!trimmedName}>

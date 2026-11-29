@@ -24,7 +24,7 @@
   font-size: 0.9rem;
 }
 
-.leaderboard__result .leaderboard__number {
+.leaderboard__rank {
   margin-left: var(--space-xs);
 }
 
@@ -55,10 +55,6 @@
 
 .leaderboard__name {
   overflow-wrap: anywhere;
-}
-
-.leaderboard__number {
-  font-family: var(--font-numbers);
 }
 
 .leaderboard__score {

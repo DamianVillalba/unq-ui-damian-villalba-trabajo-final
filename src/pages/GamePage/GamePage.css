@@ -16,7 +16,6 @@
 }
 
 .game-page__bounty {
-  font-family: var(--font-numbers);
   font-size: 1.5rem;
   color: var(--color-cream);
 }
