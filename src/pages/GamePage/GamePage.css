@@ -71,5 +71,4 @@
 .game-page__form {
   display: flex;
   gap: var(--space-sm);
-  max-width: 620px;
 }
